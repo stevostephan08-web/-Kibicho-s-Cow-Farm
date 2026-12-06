@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#020804">
+    <title>Kibicho's Cow Farm | Quality Cows. Better Farming.</title>
+
+    <style>
+        :root {
+            --black: #020704;
+            --deep: #06130a;
+            --green: #9cff00;
+            --green2: #54df00;
+            --gold: #ffc21a;
+            --white: #f7f7f2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--black);
+            color: var(--white);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        header {
+            height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 3%;
+            background: linear-gradient(90deg, #020704, #000);
+            border-bottom: 3px solid var(--green);
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 4px 18px #70ff0030;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 280px;
+        }
+
+        .cow-logo {
+            width: 95px;
+            height: 76px;
+            display: grid;
+            place-items: center;
+            font-size: 62px;
+            line-height: 1;
+            filter: drop-shadow(0 0 8px #8cff00);
+        }
+
+        .brand-name {
+            font-size: clamp(22px, 3vw, 36px);
+            font-weight: 1000;
+            line-height: .92;
+            color: var(--green);
+            letter-spacing: -1.2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: clamp(15px, 3vw, 40px);
+            font-weight: 800;
+        }
+
+        nav a {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--green);
+            border-color: var(--green);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 0;
+            color: var(--green);
+            font-size: 30px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(0, 9, 3, .96) 0%,
+                    rgba(0, 10, 3, .84) 38%,
+                    rgba(0, 0, 0, .05) 68%),
+                url('https://images.pexels.com/photos/28610351/pexels-photo-28610351.jpeg?auto=compress&cs=tinysrgb&w=2000') center 48% / cover;
+
+            border-bottom: 3px solid var(--green);
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg,
+                    rgba(0, 0, 0, .22),
+                    transparent 45%);
+            pointer-events: none;
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 1;
+            padding: 38px 4%;
+            max-width: 610px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 5.2vw, 64px);
+            line-height: .96;
+            margin: 0 0 12px;
+            font-weight: 1000;
+            font-style: italic;
+            letter-spacing: -1.5px;
+            text-shadow: 0 3px 10px #000;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--green);
+        }
+
+        .hero p {
+            font-size: clamp(16px, 1.8vw, 20px);
+            line-height: 1.25;
+            margin: 0 0 18px;
+            text-shadow: 0 2px 5px #000;
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 16px;
+            background: var(--green);
+            color: #061000;
+            font-weight: 1000;
+            font-size: 20px;
+            padding: 13px 30px;
+            border-radius: 40px;
+            box-shadow: 0 0 18px #8cff0080;
+            transition: .2s;
+        }
+
+        .cta:hover {
+            transform: translateY(-3px);
+            background: #b7ff35;
+        }
+
+        /* SECTION TITLES */
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            text-align: center;
+            color: var(--gold);
+            font-size: clamp(23px, 3vw, 34px);
+            font-style: italic;
+            font-weight: 1000;
+            margin: 0 0 10px;
+        }
+
+        .section-title:before,
+        .section-title:after {
+            content: "";
+            height: 3px;
+            flex: 1;
+            max-width: 250px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    var(--green));
+        }
+
+        .section-title:after {
+            background: linear-gradient(90deg,
+                    var(--green),
+                    transparent);
+        }
+
+        /* COW BREEDS */
+
+        .breeds {
+            padding: 14px 2% 18px;
+            background: radial-gradient(ellipse at center,
+                    #0b1b0c,
+                    #020704 75%);
+            border-bottom: 2px solid var(--green);
+        }
+
+        .breed-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .breed-card {
+            border: 2px solid #4d9f16;
+            border-radius: 14px;
+            overflow: hidden;
+            background: linear-gradient(#07150a, #020704);
+            text-align: center;
+            box-shadow: 0 0 10px #5eff0020;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .breed-card img {
+            width: 100%;
+            height: 145px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 2px solid #427d13;
+            background: #193319;
+        }
+
+        .breed-card h3 {
+            font-size: 18px;
+            color: var(--gold);
+            margin: 7px 3px 4px;
+            font-weight: 1000;
+        }
+
+        .breed-card p {
+            font-size: 15px;
+            line-height: 1.25;
+            margin: 0 8px 9px;
+            min-height: 57px;
+        }
+
+        .wa-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: auto 8px 8px;
+            padding: 7px 5px;
+            border: 2px solid var(--green);
+            border-radius: 15px;
+            color: var(--green);
+            font-weight: 1000;
+            font-size: 15px;
+            background: linear-gradient(90deg, #06320b, #071408);
+            box-shadow: 0 0 8px #7dff0060;
+            transition: .2s;
+        }
+
+        .wa-button:hover {
+            background: var(--green);
+            color: #041000;
+        }
+
+        .wa-symbol {
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        /* ABOUT SECTION */
+
+        .about {
+            display: grid;
+            grid-template-columns: 44% 56%;
+            min-height: 215px;
+            border-bottom: 3px solid var(--green);
+            background: linear-gradient(100deg, #07130a, #020704);
+        }
+
+        .about-photo {
+            min-height: 215px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-photo img {
+            width: 100%;
+            height: 100%;
+            min-height: 215px;
+            object-fit: cover;
+            clip-path: ellipse(95% 100% at 0% 50%);
+        }
+
+        .about-copy {
+            padding: 18px 5% 18px 4%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about-copy .section-title {
+            margin-bottom: 8px;
+        }
+
+        .about-copy p {
+            font-size: clamp(15px, 1.7vw, 19px);
+            line-height: 1.4;
+            font-style: italic;
+            margin: 0 0 3px;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact {
+            min-height: 180px;
+            position: relative;
+            overflow: hidden;
+            padding: 18px 3% 30px;
+
+            background:
+                linear-gradient(0deg,
+                    rgba(0, 0, 0, .65),
+                    rgba(0, 0, 0, .9)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85') center / cover;
+        }
+
+        .contact:after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 32px;
+            background: linear-gradient(0deg,
+                    #071d05,
+                    #1b4b0a 35%,
+                    transparent);
+            opacity: .9;
+        }
+
+        .contact-inner {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 18% 1fr 22%;
+            align-items: center;
+            gap: 16px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .big-wa {
+            font-size: 94px;
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 12px var(--green);
+        }
+
+        .contact-main {
+            text-align: center;
+        }
+
+        .contact-main .section-title {
+            margin-bottom: 5px;
+        }
+
+        .contact-main p {
+            margin: 0 0 14px;
+            font-size: 16px;
+        }
+
+        .contact-form {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        select {
+            min-width: 240px;
+            background: #050806;
+            color: #fff;
+            border: 2px solid #ddd;
+            border-radius: 9px;
+            padding: 10px 14px;
+            font-size: 16px;
+        }
+
+        .contact-form .wa-button {
+            margin: 0;
+            padding: 10px 20px;
+            font-size: 15px;
+        }
+
+        .script-note {
+            font-family: cursive;
+            font-size: clamp(28px, 3.6vw, 44px);
+            font-style: italic;
+            color: var(--gold);
+            text-align: center;
+            transform: rotate(-7deg);
+            font-weight: bold;
+            text-shadow: 0 0 9px #ffba00;
+        }
+
+        /* FOOTER */
+
+        footer {
+            min-height: 54px;
+            border-top: 3px solid var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 10px 2%;
+            background: #020704;
+            font-size: 15px;
+        }
+
+        footer .tagline {
+            font-weight: 800;
+            font-style: italic;
+            text-align: center;
+        }
+
+        footer .phone {
+            white-space: nowrap;
+        }
+
+        /* TABLET */
+
+        @media(max-width:900px) {
+            .breed-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .hero {
+                min-height: 340px;
+            }
+
+            .contact-inner {
+                grid-template-columns: 100px 1fr;
+            }
+
+            .script-note {
+                display: none;
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width:620px) {
+            header {
+                height: auto;
+                min-height: 75px;
+                padding: 6px 4%;
+                flex-wrap: wrap;
+            }
+
+            .brand {
+                min-width: 0;
+            }
+
+            .cow-logo {
+                width: 66px;
+                height: 58px;
+                font-size: 48px;
+            }
+
+            .brand-name {
+                font-size: 23px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                padding: 8px 0 12px;
+                justify-content: space-between;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            nav a {
+                font-size: 13px;
+                gap: 4px;
+                padding: 8px 0;
+            }
+
+            .hero {
+                min-height: 390px;
+                background-position: 58% center;
+            }
+
+            .hero-copy {
+                padding: 30px 5%;
+                max-width: 95%;
+            }
+
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .hero p {
+                max-width: 340px;
+            }
+
+            .cta {
+                font-size: 16px;
+                padding: 12px 20px;
+            }
+
+            .breeds {
+                padding: 14px 3%;
+            }
+
+            .section-title {
+                gap: 10px;
+                font-size: 23px;
+            }
+
+            .breed-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .breed-card img {
+                height: 125px;
+            }
+
+            .breed-card h3 {
+                font-size: 16px;
+            }
+
+            .breed-card p {
+                font-size: 13px;
+                min-height: 65px;
+            }
+
+            .wa-button {
+                font-size: 13px;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .about-photo {
+                height: 170px;
+                min-height: 170px;
+            }
+
+            .about-photo img {
+                min-height: 170px;
+                clip-path: none;
+            }
+
+            .about-copy {
+                padding: 18px 5% 22px;
+            }
+
+            .about-copy p {
+                font-size: 15px;
+            }
+
+            .contact-inner {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .big-wa {
+                font-size: 58px;
+            }
+
+            .contact-main p {
+                font-size: 14px;
+            }
+
+            .contact-form {
+                gap: 9px;
+            }
+
+            select {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .contact-form .wa-button {
+                width: 100%;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+                font-size: 13px;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a class="brand" href="#home" aria-label="Kibicho's Cow Farm home">
+            <span class="cow-logo" role="img" aria-label="Cow logo">🐄</span>
+            <span class="brand-name">KIBICHO'S<br>COW FARM</span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Open navigation"
+            onclick="document.querySelector('nav').classList.toggle('open')">
+            ☰
+        </button>
+
+        <nav>
+            <a class="active" href="#home"><span class="nav-icon">⌂</span>Home</a>
+            <a href="#cows"><span class="nav-icon">🐄</span>Our Cows</a>
+            <a href="#about"><span class="nav-icon">●</span>About Us</a>
+            <a href="#contact"><span class="nav-icon">✉</span>Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <h1>
+                    QUALITY COWS.
+                    <span>BETTER FARMING.</span>
+                </h1>
+
+                <p>
+                    Welcome to Kibicho's Cow Farm.<br>
+                    Discover quality dairy breeds, healthy cattle<br>
+                    and excellent farming opportunities.
+                </p>
+
+                <a class="cta" href="#cows">
+                    EXPLORE OUR COWS <span>➜</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- COW BREEDS -->
+
+        <section class="breeds" id="cows">
+
+            <h2 class="section-title">
+                OUR PREMIUM COW BREEDS
+            </h2>
+
+            <div class="breed-grid">
+
+                <!-- FRIESIAN -->
+
+                <article class="breed-card">
+                    <img loading="lazy" decoding="async"
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Friesian_says_hi_-_geograph.org.uk_-_1883525.jpg"
+                        alt="Black and white Friesian cow"
+                        onerror="this.src='https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=700&q=80'">
+
+                    <h3>Friesian Cow</h3>
+
+                    <p>
+                        A popular dairy breed recognised by its black and white coat.
+                    </p>
+
+                    <a class="wa-button"
+                        href="https://wa.me/254723806595?text=Hello%20Kibicho's%20Cow%20Farm%2C%20I%20am%20interested%20in%20a%20Friesian%20Cow."
+                        target="_blank" rel="noopener">
+
+                        <span class="wa-symbol">◉</span>
+                        BUY ON<br> WHATSAPP
+                    </a>
+                </article>
+
+                <!-- AYRSHIRE -->
+
+                <article class="breed-card">
+                    <img loading="lazy" decoding="async"
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Dutchess_II_of_Holehouse_-_Ayrshire_cow_-_DPLA_-_6456133b64130a0321d7e8689f07d684.jpg"
+                        alt="Red and white Ayrshire cow"
+                        onerror="this.src='https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=700&q=80'">
+
+                    <h3>Ayrshire Cow</h3>
+
+                    <p>
+                        A dairy breed recognised by its red and white markings.
+                    </p>
+
+                    <a class="wa-button"
+                        href="https://wa.me/254723806595?text=Hello%20Kibicho's%20Cow%20Farm%2C%20I%20am%20interested%20in%20an%20Ayrshire%20Cow."
+                        target="_blank" rel="noopener">
+
+                        <span class="wa-symbol">◉</span>
+                        BUY ON<br> WHATSAPP
+                    </a>
+                </article>
+
+                <!-- BORAN -->
+
+                <article class="breed-card">
+                    <img loading="lazy" decoding="async"
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Boran_cattle_in_Kenya.jpg"
+                        alt="Boran cow"
+                        onerror="this.src='https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=700&q=80'">
+
+                    <h3>Boran Cow</h3>
+
+                    <p>
+                        An East African beef breed adapted to local conditions.
+                    </p>
+
+                    <a class="wa-button"
+                        href="https://wa.me/254723806595?text=Hello%20Kibicho's%20Cow%20Farm%2C%20I%20am%20interested%20in%20a%20Boran%20Cow."
+                        target="_blank" rel="noopener">
+
+                        <span class="wa-symbol">◉</span>
+                        BUY ON<br> WHATSAPP
+                    </a>
+                </article>
+
+                <!-- JERSEY -->
+
+                <article class="breed-card">
+                    <img loading="lazy" decoding="async"
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Jersey_cow_-_geograph.org.uk_-_3666598.jpg"
+                        alt="Jersey cow"
+                        onerror="this.src='https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=700&q=80'">
+
+                    <h3>Jersey Cow</h3>
+
+                    <p>
+                        A dairy breed known for its fawn coat and rich milk.
+                    </p>
+
+                    <a class="wa-button"
+                        href="https://wa.me/254723806595?text=Hello%20Kibicho's%20Cow%20Farm%2C%20I%20am%20interested%20in%20a%20Jersey%20Cow."
+                        target="_blank" rel="noopener">
+
+                        <span class="wa-symbol">◉</span>
+                        BUY ON<br> WHATSAPP
+                    </a>
+                </article>
+
+                <!-- SAHIWAL -->
+
+                <article class="breed-card">
+                    <img loading="lazy" decoding="async"
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Sahiwal_Cattle_in_Kenya.jpg"
+                        alt="Sahiwal cow"
+                        onerror="this.src='https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=700&q=80'">
+
+                    <h3>Sahiwal Cow</h3>
+
+                    <p>
+                        A heat-tolerant dairy breed valued for its adaptability.
+                    </p>
+
+                    <a class="wa-button"
+                        href="https://wa.me/254723806595?text=Hello%20Kibicho's%20Cow%20Farm%2C%20I%20am%20interested%20in%20a%20Sahiwal%20Cow."
+                        target="_blank" rel="noopener">
+
+                        <span class="wa-symbol">◉</span>
+                        BUY ON<br> WHATSAPP
+                    </a>
+                </article>
+
+                <!-- DAIRY CROSSBREED -->
+
+                <article class="breed-card">
+                    <img loading="lazy" decoding="async"
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Jersey_crossbred_cow_01-1.jpg"
+                        alt="Dairy crossbreed cow"
+                        onerror="this.src='https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=700&q=80'">
+
+                    <h3>Dairy Crossbreed</h3>
+
+                    <p>
+                        Explore dairy crossbreed options suitable for your farm.
+                    </p>
+
+                    <a class="wa-button"
+                        href="https://wa.me/254723806595?text=Hello%20Kibicho's%20Cow%20Farm%2C%20I%20am%20interested%20in%20a%20Dairy%20Crossbreed."
+                        target="_blank" rel="noopener">
+
+                        <span class="wa-symbol">◉</span>
+                        BUY ON<br> WHATSAPP
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+
+        <section class="about" id="about">
+
+            <div class="about-photo">
+                <img loading="lazy" decoding="async"
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Jersey_crossbred_cow_01-1.jpg"
+                    alt="Cows grazing on a green farm">
+            </div>
+
+            <div class="about-copy">
+
+                <h2 class="section-title">
+                    ABOUT KIBICHO'S COW FARM
+                </h2>
+
+                <p>
+                    Kibicho's Cow Farm is dedicated to providing quality cattle
+                </p>
+
+                <p>
+                    and helping farmers find suitable breeds for their farms.
+                </p>
+
+                <p>
+                    Our goal is to support better livestock farming and
+                </p>
+
+                <p>
+                    productive agricultural communities.
+                </p>
+
+                <p>
+                    We believe in quality, reliability and excellent customer service.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+
+        <section class="contact" id="contact">
+
+            <div class="contact-inner">
+
+                <div class="big-wa">◉</div>
+
+                <div class="contact-main">
+
+                    <h2 class="section-title">
+                        CONTACT OUR FARM
+                    </h2>
+
+                    <p>
+                        Interested in buying a cow? Select your preferred breed
+                        and send us a WhatsApp enquiry.
+                    </p>
+
+                    <div class="contact-form">
+
+                        <select id="breedSelect" aria-label="Select your preferred cow breed">
+
+                            <option>Friesian Cow</option>
+                            <option>Ayrshire Cow</option>
+                            <option>Boran Cow</option>
+                            <option>Jersey Cow</option>
+                            <option>Sahiwal Cow</option>
+                            <option>Dairy Crossbreed</option>
+
+                        </select>
+
+                        <button class="wa-button" onclick="sendEnquiry()">
+
+                            <span class="wa-symbol">◉</span>
+                            SEND WHATSAPP ENQUIRY
+
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="script-note">
+                    Let's Grow<br>Together!
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>
+            © 2026 Kibicho's Cow Farm. All Rights Reserved.
+        </span>
+
+        <span class="tagline">
+            Quality Cows. Better Farming. 🐄
+        </span>
+
+        <span class="phone">
+            ◉ &nbsp; WhatsApp: +254 723 806 595
+        </span>
+
+    </footer>
+
+    <!-- WHATSAPP FUNCTION -->
+
+    <script>
+        function sendEnquiry() {
+
+            const breed = document.getElementById('breedSelect').value;
+
+            const message =
+                `Hello Kibicho's Cow Farm, I am interested in buying a ${breed}. Please share availability and prices.`;
+
+            window.open(
+                'https://wa.me/254723806595?text=' + encodeURIComponent(message),
+                '_blank',
+                'noopener'
+            );
+        }
+
+        /* Backup image if an image fails to load */
+
+        document.querySelectorAll('img').forEach(img => {
+
+            img.addEventListener('error', () => {
+
+                if (!img.dataset.fallback) {
+
+                    img.dataset.fallback = '1';
+
+                    img.src =
+                        'https://commons.wikimedia.org/wiki/Special:FilePath/Friesian_says_hi_-_geograph.org.uk_-_1883525.jpg';
+
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
